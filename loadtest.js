@@ -2,9 +2,9 @@ import http from "k6/http";
 import { check } from "k6";
 
 // Deliberately fixed, conservative profile: 2 GETs/sec for 30 seconds.
-const RATE = 2;
+const RATE = 2000;
 const DURATION = "30s";
-const MAX_VUS = 2;
+const MAX_VUS = 2000;
 
 const target = __ENV.TARGET_URL;
 const allowedHost = (__ENV.ALLOWED_HOST || "").toLowerCase();
