@@ -1,10 +1,10 @@
 import http from "k6/http";
 import { check } from "k6";
 
-// Deliberately fixed, conservative profile: 2 GETs/sec for 30 seconds.
-const RATE = 2000;
+// Conservative authorized check: 2 requests/second for 30 seconds.
+const RATE = 2;
 const DURATION = "30s";
-const MAX_VUS = 2000;
+const MAX_VUS = 2;
 
 const target = __ENV.TARGET_URL;
 const allowedHost = (__ENV.ALLOWED_HOST || "").toLowerCase();
@@ -41,7 +41,6 @@ export const options = {
       maxVUs: MAX_VUS,
     },
   },
-  // Fail the run if errors exceed 1% or p95 latency exceeds 1 second.
   thresholds: {
     http_req_failed: ["rate<0.01"],
     http_req_duration: ["p(95)<1000"],
