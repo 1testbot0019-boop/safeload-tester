@@ -1,35 +1,35 @@
 # SafeLoad Tester
 
-A small, conservative **authorized load-testing starter**. The static page is a project overview; the k6 script runs from your own computer against a system you own or have explicit written permission to test.
+A small, conservative **authorized load-testing starter**. The informational dashboard can be hosted on Render Static Site. The k6 test runs on a GitHub-hosted Actions runner, so you do not need to install anything on your PC.
 
 ## Safety limits
 
+- Manual trigger only; tests do not run on every push.
 - HTTPS targets only.
 - GET requests only; redirects are disabled.
 - Exact hostname allowlist is required.
-- Fixed profile: **2 requests/second for 30 seconds** (60 scheduled iterations).
+- Fixed profile: **2 requests/second for 30 seconds**.
 - Two virtual users maximum; 5-second request timeout.
 - No IP-range scanning, port scanning, UDP, POST, credential testing, or traffic amplification.
 
-**Do not use this for DDoS, stress attacks, or against Render or any other hosting provider's infrastructure.** Render-hosted pages can display the project, but do not run traffic generators on Render. Check the target provider's acceptable-use policy and obtain authorization before testing.
+**Use only a system you own or have explicit written permission to test.** Do not use this for DDoS, stress attacks, or against Render or any other hosting provider's infrastructure. Check the target provider's acceptable-use policy and obtain approval for the test window. GitHub-hosted runners are shared CI infrastructure, not high-volume load generators.
 
-## Run on Windows
+## Run from GitHub (no local installation)
 
-1. Install [Grafana k6](https://grafana.com/docs/k6/latest/set-up/install-k6/).
-2. Open PowerShell in this repository folder.
-3. Set the exact HTTPS URL and hostname of your authorized test system:
+1. Open the repository's **Actions** tab.
+2. Select **Authorized k6 smoke test**.
+3. Click **Run workflow**.
+4. Enter the exact HTTPS URL and its hostname. Example:
+   - Target URL: `https://staging.yourdomain.example/health`
+   - Allowed host: `staging.yourdomain.example`
+5. Confirm that you have permission to test that host, then start the workflow.
+6. Open the workflow run to view the k6 summary and logs.
 
-```powershell
-$env:TARGET_URL = "https://your-authorized-domain.example/"
-$env:ALLOWED_HOST = "your-authorized-domain.example"
-k6 run .\loadtest.js
-```
+The hostname must match exactly. Do not include `https://` or a path in the allowed-host field. The workflow is manual-only and does not automatically send traffic when code is pushed.
 
-The hostname must match exactly. Do not include `https://` or a path in `ALLOWED_HOST`.
+## Render dashboard
 
-## View the dashboard
-
-You can deploy `index.html` as a Render **Static Site** (Build Command blank; Publish Directory `.`). The page is informational only and does not send test traffic.
+You can deploy `index.html` as a Render **Static Site** (Build Command blank; Publish Directory `.`). The dashboard is informational; it does not generate traffic. Do not run a traffic generator as a Render web service.
 
 ## Before every test
 
@@ -38,6 +38,4 @@ You can deploy `index.html` as a Render **Static Site** (Build Command blank; Pu
 - Notify the system owner / operations contact.
 - Stop immediately if the service becomes unstable or the owner asks you to stop.
 
-## Configuration
-
-The conservative limits are intentionally fixed in `loadtest.js`. Review the target provider's rules and get approval before making any changes.
+The conservative limits are intentionally fixed in `loadtest.js`; do not increase them without explicit approval from the system owner and hosting provider.
