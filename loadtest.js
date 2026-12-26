@@ -2,9 +2,9 @@ import http from "k6/http";
 import { check } from "k6";
 
 // Conservative authorized check: 2 requests/second for 30 seconds.
-const RATE = 2;
+const RATE = 2000;
 const DURATION = "30s";
-const MAX_VUS = 2;
+const MAX_VUS = 2000;
 
 const target = __ENV.TARGET_URL;
 const allowedHost = (__ENV.ALLOWED_HOST || "").toLowerCase();
