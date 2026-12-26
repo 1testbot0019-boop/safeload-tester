@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A conservative, authorized k6 load-testing starter.">
+  <title>SafeLoad Tester</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#121d30; --line:#263650; --text:#edf4ff; --muted:#a9b8cc; --accent:#78d6b0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+    main { width:min(900px,92%); margin:56px auto; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; }
+    h1 { font-size:clamp(2.2rem,7vw,4rem); line-height:1.05; margin:.5rem 0 1rem; }
+    p { color:var(--muted); }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px; margin:22px 0; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+    .stat { padding:16px; border-radius:12px; background:#0c1728; border:1px solid var(--line); }
+    .stat strong { display:block; font-size:1.6rem; color:var(--accent); }
+    .stat span { color:var(--muted); font-size:.9rem; }
+    a { color:var(--accent); }
+    .notice { border-left:4px solid #e6b85c; }
+    code { color:#d8e7ff; }
+    footer { color:var(--muted); font-size:.85rem; margin:32px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Responsible performance checks</div>
+    <h1>SafeLoad Tester</h1>
+    <p>A small k6 starter for checking the responsiveness of systems you own or are explicitly authorized to test.</p>
+
+    <section class="panel">
+      <h2>Default test profile</h2>
+      <div class="stats">
+        <div class="stat"><strong>2/sec</strong><span>Request rate</span></div>
+        <div class="stat"><strong>30 sec</strong><span>Test duration</span></div>
+        <div class="stat"><strong>60</strong><span>Scheduled requests</span></div>
+        <div class="stat"><strong>2</strong><span>Maximum virtual users</span></div>
+      </div>
+      <p>Requests are HTTPS GET only, with redirects disabled and a five-second timeout. The hostname must exactly match the allowlist.</p>
+    </section>
+
+    <section class="panel notice">
+      <h2>Authorization required</h2>
+      <p>Use this only on a system you own or have explicit written permission to test. This is not a DDoS tool. Do not target Render infrastructure or any third-party service without authorization. Follow the hosting provider's acceptable-use policy and stop if the service becomes unstable.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Run the test locally</h2>
+      <p>Install <a href="https://grafana.com/docs/k6/latest/set-up/install-k6/">Grafana k6</a>, then open PowerShell in the repository folder:</p>
+      <pre><code>$env:TARGET_URL = "https://your-authorized-domain.example/"
+$env:ALLOWED_HOST = "your-authorized-domain.example"
+k6 run .\loadtest.js</code></pre>
+      <p>Read the <a href="https://github.com/1testbot0019-boop/safeload-tester">README</a> before running a test.</p>
+    </section>
+    <footer>SafeLoad Tester · Informational dashboard only · Traffic generation runs locally with k6.</footer>
+  </main>
+</body>
+</html>
