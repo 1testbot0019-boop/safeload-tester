@@ -1,0 +1,40 @@
+name: Authorized k6 smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Exact HTTPS URL on a system you own or are authorized to test"
+        required: true
+        type: string
+      allowed_host:
+        description: "Exact hostname only, for example staging.example.com"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: authorized-k6-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  k6-test:
+    name: Run conservative authorized test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 test
+        uses: grafana/run-k6-action@v1
+        env:
+          TARGET_URL: ${{ inputs.target_url }}
+          ALLOWED_HOST: ${{ inputs.allowed_host }}
+        with:
+          path: ./loadtest.js
