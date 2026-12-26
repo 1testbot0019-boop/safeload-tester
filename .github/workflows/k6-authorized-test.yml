@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       target_url:
-        description: "Exact HTTPS URL on a system you own or are authorized to test"
+        description: "Complete HTTPS URL on a system you own or are authorized to test"
         required: true
         type: string
       allowed_host:
-        description: "Exact hostname only, for example staging.example.com"
+        description: "Hostname only, e.g. staging.example.com"
         required: true
         type: string
 
@@ -25,11 +25,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      TARGET_URL: ${{ inputs.target_url }}
-      ALLOWED_HOST: ${{ inputs.allowed_host }}
+      TARGET_URL: ${{ github.event.inputs.target_url }}
+      ALLOWED_HOST: ${{ github.event.inputs.allowed_host }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Validate workflow inputs
+        shell: bash
+        run: |
+          if [[ -z "${TARGET_URL//[[:space:]]/}" ]]; then
+            echo "::error::TARGET_URL is empty. Start a NEW run using Actions > Authorized k6 smoke test > Run workflow, and fill target_url."
+            exit 1
+          fi
+          if [[ -z "${ALLOWED_HOST//[[:space:]]/}" ]]; then
+            echo "::error::ALLOWED_HOST is empty. Fill allowed_host with the hostname only."
+            exit 1
+          fi
+          case "$TARGET_URL" in
+            https://*) ;;
+            *) echo "::error::target_url must start with https://"; exit 1 ;;
+          esac
+          echo "Both required workflow inputs are present."
 
       - name: Set up k6
         uses: grafana/setup-k6-action@v1
